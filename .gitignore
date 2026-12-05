@@ -172,3 +172,4 @@ settings.py
 collect_files.py
 collected_files.txt
 fix.py
+upload/
