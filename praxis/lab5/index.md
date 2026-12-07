@@ -578,7 +578,7 @@ REST (Representational State Transfer) — архитектурный стиль
 ```
 
 
-Ошибка — единый формат: `{"error": "описание"}`.
+Ошибка — единый формат: &#123;"error": "описание"&#125;.
 
 ## Постановка задачи
 
@@ -590,14 +590,14 @@ REST (Representational State Transfer) — архитектурный стиль
 
 ### Эндпоинты
 
-**GET /tasks** — список задач в обёртке `{items, total, page, per_page, pages}`. Параметры:
+**GET /tasks** — список задач в обёртке &#123;items, total, page, per_page, pages&#125;. Параметры:
 
-- `done=true|false` — фильтр по статусу
-- `q=строка` — поиск по подстроке в названии (регистронезависимо)
-- `sort=id|title|created_at` — поле сортировки
-- `order=asc|desc` — направление (по умолчанию `asc`)
-- `page=N` — номер страницы, начиная с 1
-- `per_page=N` — размер страницы, по умолчанию 10, максимум 100
+- done=true&#124;false — фильтр по статусу
+- q=строка — поиск по подстроке в названии (регистронезависимо)
+- sort=id&#124;title&#124;created_at — поле сортировки
+- order=asc&#124;desc — направление (по умолчанию `asc`)
+- page=N — номер страницы, начиная с 1
+- per_page=N — размер страницы, по умолчанию 10, максимум 100
 
 Невалидные значения параметров => 400. Запрос страницы за пределами диапазона — не ошибка: код 200 и пустой `items`.
 
@@ -673,7 +673,7 @@ python test_tasks.py
 
 ### Этап 4. Ручные тесты через Rested
 
-Установите расширение Rested для Mozilla Firefox (addons.mozilla.org => «Rested» => «Добавить в Firefox») — REST-клиент прямо в браузере: все HTTP-методы, заголовки, коллекции запросов с сохранением в локальное хранилище, URL-шаблоны вида `http://localhost:5000/tasks/{{taskId}}` с общей панелью переменных, импорт коллекций Postman и HAR.
+Установите расширение Rested для Mozilla Firefox (addons.mozilla.org => «Rested» => «Добавить в Firefox») — REST-клиент прямо в браузере: все HTTP-методы, заголовки, коллекции запросов с сохранением в локальное хранилище, URL-шаблоны вида http://localhost:5000/tasks/&#123;&#123;taskId&#125;&#125; с общей панелью переменных, импорт коллекций Postman и HAR.
 
 Создайте коллекцию «Tasks API» и пройдите минимум 15 запросов, сверяя коды с постановкой задачи:
 
@@ -682,14 +682,14 @@ python test_tasks.py
 3. `GET /tasks?page=1&per_page=2` — 200, в ответе `pages=3`
 4. `GET /tasks?sort=title&order=asc` — 200
 5. `GET /tasks?q=молоко` — 200, один результат
-6. `POST /tasks` с `{"title": "Rested-проверка"}` — 201, запомните `id`
+6. `POST /tasks` с &#123;"title": "Rested-проверка"&#125; — 201, запомните `id`
 7. повторный `POST` с тем же title — 409
 8. `POST` с пустым title — 422
-9. `GET /tasks/{{taskId}}` (taskId = id из п. 6) — 200
-10. `PATCH /tasks/{{taskId}}` с `{"done": true}` — 200
+9. `GET /tasks/&#123;&#123;taskId&#125;&#125; (taskId = id из п. 6) — 200
+10. `PATCH /tasks/&#123;&#123;taskId&#125;&#125; с &#123;"done": true&#125; — 200
 11. `GET /tasks/999999` — 404
-12. `PUT /tasks/{{taskId}}` — 200
-13. `DELETE /tasks/{{taskId}}` — 204
+12. PUT /tasks/&#123;&#123;taskId&#125;&#125; — 200
+13. DELETE /tasks/&#123;&#123;taskId&#125;&#125; — 204
 14. повторный `DELETE` — 404
 15. `GET /tasks/abc` — 404
 

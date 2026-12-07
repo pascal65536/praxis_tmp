@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости</title>
+</head>
+
+<body>
+    <h1>Последние новости</h1>
+    <hr>
+    {% for news in news_qs %}
+    <h3>{{ news.title }}</h3>
+    <p>{{ news.content }}</p>
+    <p>Автор: {{ news.author.first_name }} {{ news.author.last_name }}</p>
+    <p>Категория: {{ news.category.name }}</p>
+    <p>Теги:
+        {% for tag in news.tags %}
+        <span class="tag">{{ tag.name }}</span>
+        {% endfor %}
+    </p>
+    {% endfor %}
+</body>
+
+</html>
+
+

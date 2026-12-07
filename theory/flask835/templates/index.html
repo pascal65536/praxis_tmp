@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Последние новости</h1>
+    <hr>
+    {% for news in news_list %}
+    <div>
+      <h2>{{ news.title }}</h2>
+      <span>{{ news.content }}</span>
+      <p>Автор: {{ news.author }}</p>
+      <p><a href="{{ url_for('edit_news', id=news.id) }}">Редактировать новость</a></p>    
+    </div>
+    {% endfor %}
+    <p><a href="{{ url_for('tags') }}">Список тегов</a></p>
+    <p><a href="{{ url_for('add_tag') }}">Создать тег</a></p>
+    <p><a href="{{ url_for('categories') }}">Список категорий</a></p>    
+    <p><a href="{{ url_for('add_category') }}">Создать категорию</a></p>
+
+    <p><a href="{{ url_for('add_news') }}">Создать новость</a></p>    
+{% endblock %}
