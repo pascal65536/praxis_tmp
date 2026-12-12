@@ -52,6 +52,7 @@ if not session.query(News).first():
 @app.route('/')
 def news_list():
     news_qs = session.query(News).order_by(News.id.desc()).all()
+    print(news_qs)
     return render_template('index.html', news_qs=news_qs)
 
 if __name__ == '__main__':

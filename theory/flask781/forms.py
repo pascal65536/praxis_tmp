@@ -34,21 +34,13 @@ class RegistrationForm(FlaskForm):
         if username in ["admin", "root", "superuser", "director", "chief", "boss"]:
             raise ValidationError("Такое имя пользоваетеля запрещено.")
         if not (set(username) <= set(string.ascii_lowercase + string.digits + "_")):
-            raise ValidationError(
-                "Имя пользователя должно содержать латинские буквы, цифры и подчеркивание."
-            )
+            raise ValidationError("Имя пользователя должно содержать латинские буквы, цифры и подчеркивание.")
 
     username = StringField(
         "Имя пользователя",
         validators=[
-            DataRequired(),
-            Length(
-                min=4,
-                max=25,
-                message="Имя пользователя должно быть длиной от 4 до 25 символов.",
-            ),
-            validate_username,
-        ],
+            DataRequired(), 
+            Length(min=4, max=25, message="Имя пользователя должно быть длиной от 4 до 25 символов.",), validate_username,],
     )
     password = PasswordField("Пароль", validators=[DataRequired(), validate_password])
     confirm = PasswordField(

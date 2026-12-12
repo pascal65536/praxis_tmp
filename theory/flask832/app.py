@@ -5,6 +5,7 @@ from models import News, User, Category, Tag
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///news.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SQLALCHEMY_ECHO"] = True
 app.config["SECRET_KEY"] = "secret"
 
 db.init_app(app)
@@ -87,68 +88,187 @@ with app.app_context():
 @app.route("/")
 def news_list():
     news_qs = News.query.order_by(News.id.desc()).all()
-    return render_template("news.html", news_qs=news_qs)
+    return render_template("index.html", news_qs=news_qs)
 
 
 if __name__ == "__main__":
     app.run(debug=True)
 
 """
-# По ID категории
-news_politics = News.query.filter_by(category_id=1).all()
-
-# По имени категории (через join)
-from sqlalchemy import and_
-news_sport = News.query.join(Category).filter(Category.name == "Спорт").all()
-
-# Только новости определённой категории
-@app.route("/category/<int:cat_id>")
-def news_by_category(cat_id):
-    news_qs = News.query.filter_by(category_id=cat_id).all()
-    return render_template("news.html", news_qs=news_qs)
-
 # Точное совпадение
-news_exact = News.query.filter_by(title="Первая новость").first()
 
-# Частичное совпадение (LIKE)
-news_python = News.query.filter(News.title.ilike("%техно%")).all()
+# Первая новость с точным заголовком
+news_exact = News.query.filter_by(title="Политическая новость").first()
 
-# Поиск в начале/конце
-news_start = News.query.filter(News.title.startswith("Полит")).all()
+# Аналог через filter
+news_exact = News.query.filter(News.title == "Политическая новость").first()
+
+
+
+# Частичное совпадение (LIKE / ilike)
+
+# Содержит слово (регистрозависимо)
+news = News.query.filter(News.title.like("%Политическая%")).all()
+
+# Регистронезависимо (ilike; в SQLite LIKE и так регистронезависим для ASCII)
+news = News.query.filter(News.title.ilike("%политическая%")).all()
+
+# Начинается с
+news = News.query.filter(News.title.startswith("Спорт")).all()
+
+# Заканчивается на
+news = News.query.filter(News.title.endswith("обзор")).all()
+
+
+# Сортировка и лимит
+
+# Последние 5 новостей
+latest = News.query.order_by(News.created.desc()).limit(5).all()
+
+# По id
+latest = News.query.order_by(News.id.desc()).all()
+
+# Пагинация
+page = News.query.order_by(News.created.desc()).paginate(page=1, per_page=10, error_out=False)
+page.items  # список новостей
+
+
+# Фильтр по внешнему ключу (связь many-to-one)
+
+# Новости конкретного пользователя (по username)
+news = News.query.join(User).filter(User.username == "ivan123").all()
+
+# То же через связь backref='author'
+user = User.query.filter_by(username="ivan123").first()
+news = user.news  # список новостей (lazy=True)
+
+# Новости конкретной категории
+news = News.query.join(Category).filter(Category.name == "Спорт").all()
+
+# По id категории
+news = News.query.filter_by(category_id=2).all()
+
+
+
+# Связь many-to-many через tags
+# У News есть tags = relationship("Tag", secondary="news_tags", ...).
+
+# Новости с тегом "срочно"
+news = News.query.join(News.tags).filter(Tag.name == "срочно").all()
+
+# Новости, у которых есть ЛЮБОЙ из тегов
+news = News.query.join(News.tags).filter(Tag.name.in_(["срочно", "обзор"])).all()
+
+# Новости с ДВУМЯ тегами одновременно (AND)
+from sqlalchemy import and_
+news = (
+    News.query
+    .join(News.tags)
+    .filter(Tag.name.in_(["срочно", "обзор"]))
+    .group_by(News.id)
+    .having(db.func.count(Tag.id) == 2)
+    .all()
+)
+
+# Теги конкретной новости (обратная сторона)
+news_item = News.query.get(1); tags = news_item.tags  # список Tag
+
+
+
+tag = Tag.query.filter_by(name="новости").first(); news = tag.news.all()  # из-за lazy="dynamic"
+
+
+
+
+# Комбинированные фильтры (and_, or_, not_)
+
+from sqlalchemy import and_, or_, not_
+
+# AND (цепочка filter — тоже AND)
+news = News.query.filter(News.category_id == 1, News.user_id == 1).all()
+
+# OR
+news = News.query.filter(or_(User.username == "ivan123", User.username == "anna456")).join(User).all()
+
+# NOT
+news = News.query.filter(not_(News.title.like("%Спорт%"))).all()
+
+
+# Фильтры по датам
 
 from datetime import datetime, timedelta
 
-# Новости за сегодня
-today = datetime.utcnow().date()
-news_today = News.query.filter(News.created >= today, News.created < today + timedelta(days=1)).all()
-
-# За последнюю неделю
+# Новости за последние 7 дней
 week_ago = datetime.utcnow() - timedelta(days=7)
-news_week = News.query.filter(News.created >= week_ago).all()
+news = News.query.filter(News.created >= week_ago).all()
 
-# По году/месяцу
-news_2026 = News.query.filter(func.extract('year', News.created) == 2026).all()
+# Новости за конкретный день
+news = News.query.filter(
+    db.func.date(News.created) == "2024-01-01"
+).all()
 
-# По ID пользователя
-news_ivan = News.query.filter_by(user_id=1).all()
+# Неудалённые 
+active_news = News.query.filter(News.deleted.is_(None)).all()
 
-# По username пользователя (через join)
-news_anna = News.query.join(User).filter(User.username == "anna456").all()
 
-# Новости текущего пользователя
-news_mine = News.query.filter_by(user_id=current_user.id).all()
+# Агрегаты и группировка
+from sqlalchemy import func
 
-# По категории + дате + автору
-news_filtered = News.query.filter(News.category_id == 1, News.user_id == 1, News.created >= week_ago).order_by(News.created.desc()).all()
+# Количество новостей в каждой категории
+stats = (
+    db.session.query(Category.name, func.count(News.id))
+    .join(News, News.category_id == Category.id)
+    .group_by(Category.name)
+    .all()
+)  # [('Политика', 1), ('Спорт', 1), ('Технологии', 1)]
 
-# С пагинацией
-from flask_sqlalchemy import Pagination
-page = News.query.filter(News.category_id == 1).paginate(page=1, per_page=10)
+# Топ-3 тега по числу новостей
+top_tags = (
+    db.session.query(Tag.name, func.count(News.id).label("cnt"))
+    .join(Tag.news)
+    .group_by(Tag.name)
+    .order_by(func.count(News.id).desc())
+    .limit(3)
+    .all()
+)
 
-# Новости с конкретным тегом
-news_tagged = News.query.join(Tag).filter(Tag.name == "политика").all()
+# Общее число новостей
+total = News.query.count()
 
-# Новости с несколькими тегами
-news_multi = News.query.join(news_tags).join(Tag).filter(Tag.name.in_(["спорт", "новости"])).all()
+
+
+# first_or_404 / get_or_404 (для роутов Flask)
+
+news_item = News.query.get_or_404(1)
+user = User.query.filter_by(username="ivan123").first_or_404()
+
+# Жадная загрузка (избегаем N+1)
+# Когда выводите список новостей и в шаблоне обращаетесь 
+# к news.author.username, news.category.name, news.tags — это даёт N+1 запросов. 
+# Решается joinedload / selectinload:
+
+from sqlalchemy.orm import joinedload, selectinload
+
+news_qs = (
+    News.query
+    .options(
+        joinedload(News.author),      # many-to-one -> JOIN
+        joinedload(News.category),    # many-to-one -> JOIN
+        selectinload(News.tags),      # many-to-many-> отдельный SELECT IN
+    )
+    .order_by(News.id.desc())
+    .all()
+)
+
+
+
+# Как посмотреть SQL любого из этих запросов
+
+q = News.query.join(News.tags).filter(Tag.name == "срочно")
+print(q)  # SQL с плейсхолдерами
+print(q.statement.compile(compile_kwargs={"literal_binds": True}))  # с подставленными значениями
+
+
 
 """
+

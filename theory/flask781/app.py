@@ -79,7 +79,7 @@ def edit():
         user_dct = load_json("data", "user.json")
         for ids, user in user_dct.items():
             if user["username"] != form.username.data:
-                continue
+                break
         else:
             ids = str(len(user_dct) + 1)
         new_user = {
