@@ -1,9 +1,9 @@
 import json
-from flask import current_app
-from models import User, News, Category, Tag
-from extensions import db
+from datetime import datetime, timezone
+
 from app import app
-from datetime import datetime
+from extensions import db
+from models import User, News, Category, Tag, news_tags
 
 
 def serialize_user(user: User):
@@ -20,17 +20,11 @@ def serialize_user(user: User):
 
 
 def serialize_category(cat: Category):
-    return {
-        "id": cat.id,
-        "name": cat.name,
-    }
+    return {"id": cat.id, "name": cat.name}
 
 
 def serialize_tag(tag: Tag):
-    return {
-        "id": tag.id,
-        "name": tag.name,
-    }
+    return {"id": tag.id, "name": tag.name}
 
 
 def serialize_news(news: News):
@@ -56,7 +50,17 @@ def save_all_to_json(filename="db_backup.json"):
         }
         with open(filename, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
-    print(f"Данные сохранены в {filename}")
+        print(f"Данные сохранены в {filename}")
+
+
+def _parse_dt(value):
+    """Безопасный парсер ISO-дат с учётом таймзоны."""
+    if not value:
+        return None
+    dt = datetime.fromisoformat(value)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
 
 
 def load_all_from_json(filename="db_backup.json"):
@@ -64,23 +68,15 @@ def load_all_from_json(filename="db_backup.json"):
         with open(filename, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        # Очистить таблицы (опционально)
         db.session.query(News).delete()
+        db.session.execute(news_tags.delete())
         db.session.query(Tag).delete()
         db.session.query(Category).delete()
         db.session.query(User).delete()
         db.session.commit()
 
-        # Восстановить пользователей
+        # Пользователи
         for udata in data.get("users", []):
-            created = udata.get("created")
-            if created:
-                created = datetime.fromisoformat(created)
-
-            last_access = udata.get("last_access")
-            if last_access:
-                last_access = datetime.fromisoformat(last_access)
-
             user = User(
                 id=udata["id"],
                 username=udata["username"],
@@ -88,19 +84,18 @@ def load_all_from_json(filename="db_backup.json"):
                 last_name=udata.get("last_name"),
                 email=udata["email"],
                 password_hash=udata["password_hash"],
-                created=created,
-                last_access=last_access,
+                created=_parse_dt(udata.get("created")),
+                last_access=_parse_dt(udata.get("last_access")),
             )
             db.session.add(user)
         db.session.commit()
 
-        # Восстановить категории
+        # Категории
         for cdata in data.get("categories", []):
-            cat = Category(id=cdata["id"], name=cdata["name"])
-            db.session.add(cat)
+            db.session.add(Category(id=cdata["id"], name=cdata["name"]))
         db.session.commit()
 
-        # Восстановить теги
+        # Теги
         tags_map = {}
         for tdata in data.get("tags", []):
             tag = Tag(id=tdata["id"], name=tdata["name"])
@@ -108,23 +103,15 @@ def load_all_from_json(filename="db_backup.json"):
             tags_map[tag.id] = tag
         db.session.commit()
 
-        # Восстановить новости (без тегов)
+        # Новости
         news_map = {}
         for ndata in data.get("news", []):
-            created = ndata.get("created")
-            if created:
-                created = datetime.fromisoformat(created)
-
-            deleted = ndata.get("deleted")
-            if deleted:
-                deleted = datetime.fromisoformat(deleted)
-
             news = News(
                 id=ndata["id"],
                 title=ndata["title"],
                 content=ndata["content"],
-                created=created,
-                deleted=deleted,
+                created=_parse_dt(ndata.get("created")),
+                deleted=_parse_dt(ndata.get("deleted")),
                 user_id=ndata["user_id"],
                 category_id=ndata["category_id"],
             )
@@ -132,7 +119,7 @@ def load_all_from_json(filename="db_backup.json"):
             news_map[news.id] = (news, ndata.get("tags", []))
         db.session.commit()
 
-        # Восстановить связи many-to-many (теги новостей)
+        # Связи many-to-many
         for news, tag_ids in news_map.values():
             for tag_id in tag_ids:
                 tag = tags_map.get(tag_id)
@@ -140,15 +127,11 @@ def load_all_from_json(filename="db_backup.json"):
                     news.tags.append(tag)
         db.session.commit()
 
-    print(f"Данные загружены из {filename}")
+        print(f"Данные загружены из {filename}")
 
 
-# Пример использования:
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
-    # Сохранить все данные в json
-    # save_all_to_json()
-
-    # Или загрузить данные из json
-    load_all_from_json()
+        # save_all_to_json()
+        load_all_from_json()
