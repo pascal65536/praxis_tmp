@@ -57,6 +57,7 @@
 6. [Аутентификация пользователя](theory/780.md)
 6. [Передача флэш-сообщений с помощью Flask flash()](theory/790.md)
 6. [Базовые шаблоны](theory/800.md)
+6. [SQLAlchemy](theory/830.md)
 1. [Основы HTML](theory/900.md)
 3. [Подключение Bootstrap](theory/950.md).
 
