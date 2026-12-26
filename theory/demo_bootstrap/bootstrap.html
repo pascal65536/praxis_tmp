@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демонстрация Bootstrap 6</title>
+
+  <!-- Опциональный шрифт Geist (как в документации) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+        crossorigin="anonymous">
+
+  <style>
+    :root {
+      --bs-body-font-family: "Geist", system-ui, sans-serif;
+      --bs-font-mono: "Geist Mono", ui-monospace, monospace;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 1. Навигационная панель -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">MySite</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Услуги</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Контакты</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 2. Hero-секция с сеткой -->
+<div class="container py-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-6">
+      <h1 class="display-4 fw-bold">Bootstrap 6</h1>
+      <p class="lead">Быстрый старт через CDN — без сборки и зависимостей.</p>
+      <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#demoModal">
+        Открыть модальное окно
+      </button>
+      <button class="btn btn-outline-secondary btn-lg ms-2">Вторичная кнопка</button>
+    </div>
+    <div class="col-lg-6">
+      <div class="alert alert-info mb-0">
+        <strong>Совет:</strong> используйте сетку <code>.row</code> + <code>.col-*</code>
+        для адаптивной раскладки.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Сетка карточек -->
+<div class="container pb-5">
+  <h2 class="mb-4">Карточки в сетке</h2>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Карточка 1</h5>
+          <p class="card-text">Текст карточки. Сетка автоматически перестраивается на мобильных.</p>
+          <a href="#" class="btn btn-sm btn-primary">Подробнее</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Карточка 2</h5>
+          <p class="card-text">Используйте <code>.h-100</code>, чтобы карточки были одинаковой высоты.</p>
+          <a href="#" class="btn btn-sm btn-primary">Подробнее</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Карточка 3</h5>
+          <p class="card-text">Отступы задаются через <code>g-3</code> на строке.</p>
+          <a href="#" class="btn btn-sm btn-primary">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Форма -->
+<div class="container pb-5">
+  <h2 class="mb-4">Форма</h2>
+  <form class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="email">Email</label>
+      <input type="email" class="form-control" id="email" placeholder="you@example.com">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="name">Имя</label>
+      <input type="text" class="form-control" id="name" placeholder="Ваше имя">
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-success">Отправить</button>
+    </div>
+  </form>
+</div>
+
+<!-- 5. Модальное окно -->
+<div class="modal fade" id="demoModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Демо-модалка</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Это модальное окно работает благодаря <code>bootstrap.bundle.min.js</code>.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS (bundle: включает Floating UI и Vanilla Calendar Pro) -->
+<script type="module"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>

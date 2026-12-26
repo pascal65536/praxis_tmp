@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rows — Bootstrap 6</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+  </head>
+  <body>
+
+    <!-- 6 + 6: переносятся при < 576px (sm) -->
+    <div class="g-0 row container mb-3">
+      <div class="col-12 sm:col-6 bg-danger text-white p-3">
+        <h2>.col-12 .sm:col-6</h2>
+        <p>
+          На экранах меньше <strong>576px</strong> колонка занимает всю ширину
+          (12 из 12), поэтому блоки идут друг под другом. С 576px и выше —
+          по половине ширины (6 + 6 = 12).
+        </p>
+        <p class="mb-0">
+          Класс <code>g-0</code> убирает промежутки между колонками.
+        </p>
+      </div>
+      <div class="col-12 sm:col-6 bg-info text-white p-3">
+        <h2>.col-12 .sm:col-6</h2>
+        <p>
+          Порог переноса: <strong>576px</strong>. Ниже — колонки в столбик,
+          с 576px — в одну строку.
+        </p>
+        <p class="mb-0">
+          Bootstrap задаёт базовую типографику: размер шрифта, межстрочный
+          интервал и отступы у абзацев.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 + 8: переносятся при < 768px (md) -->
+    <div class="g-0 row container mb-3">
+      <div class="col-12 md:col-4 bg-danger p-3">
+        <h2>.col-12 .md:col-4</h2>
+        <p>
+          На экранах меньше <strong>768px</strong> колонка занимает всю ширину.
+          С 768px и выше — треть ширины (4 из 12).
+        </p>
+        <p class="mb-0">
+          Порог переноса: <strong>768px</strong>.
+        </p>
+      </div>
+      <div class="col-12 md:col-8 bg-info p-3">
+        <h2>.col-12 .md:col-8</h2>
+        <p>
+          На экранах меньше 768px — вся ширина, с 768px — две трети (8 из 12).
+          Вместе с <code>.md:col-4</code> ряд даёт 4 + 8 = 12.
+        </p>
+        <p class="mb-0">
+          Bootstrap задаёт базовую типографику: размер шрифта, межстрочный
+          интервал и отступы у абзацев.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 + 4 + 4: переносятся при < 1024px (lg) -->
+    <div class="g-0 row container mb-3">
+      <div class="col-12 lg:col-4 bg-primary text-white p-3">
+        <h2>.col-12 .lg:col-4</h2>
+        <p>
+          На экранах меньше <strong>1024px</strong> колонка занимает всю ширину.
+          С 1024px и выше — треть ширины (4 из 12).
+        </p>
+        <p class="mb-0">
+          Порог переноса: <strong>1024px</strong>.
+        </p>
+      </div>
+      <div class="col-12 lg:col-4 bg-success text-white p-3">
+        <h2>.col-12 .lg:col-4</h2>
+        <p>
+          На экранах меньше 1024px — вся ширина, с 1024px — треть (4 из 12).
+          Три колонки по 4 деления дают 4 + 4 + 4 = 12.
+        </p>
+        <p class="mb-0">
+          Bootstrap задаёт базовую типографику: размер шрифта, межстрочный
+          интервал и отступы у абзацев.
+        </p>
+      </div>
+      <div class="col-12 lg:col-4 bg-warning p-3">
+        <h2>.col-12 .lg:col-4</h2>
+        <p>
+          На экранах меньше 1024px — вся ширина, с 1024px — треть (4 из 12).
+        </p>
+        <p class="mb-0">
+          Цвета фона задаются утилитами <code>bg-*</code>, текст — <code>text-white</code>.
+        </p>
+      </div>
+    </div>
+
+    <!-- 2 + 8 + 2: переносятся при < 1280px (xl) -->
+    <div class="g-0 row container">
+      <div class="col-12 xl:col-2 bg-secondary text-white p-3">
+        <h2>.col-12 .xl:col-2</h2>
+        <p class="mb-0">
+          На экранах меньше <strong>1280px</strong> колонка занимает всю ширину.
+          С 1280px и выше — 2 из 12 делений.
+        </p>
+      </div>
+      <div class="col-12 xl:col-8 bg-dark text-white p-3">
+        <h2>.col-12 .xl:col-8</h2>
+        <p>
+          На экранах меньше 1280px — вся ширина, с 1280px — две трети (8 из 12).
+          Вместе с боковыми колонками ряд даёт 2 + 8 + 2 = 12.
+        </p>
+        <p class="mb-0">
+          Порог переноса: <strong>1280px</strong>.
+        </p>
+      </div>
+      <div class="col-12 xl:col-2 bg-secondary text-white p-3">
+        <h2>.col-12 .xl:col-2</h2>
+        <p class="mb-0">
+          На экранах меньше 1280px — вся ширина, с 1280px — 2 из 12 делений.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" ></script>
+  </body>
+</html>

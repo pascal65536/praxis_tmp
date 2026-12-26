@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Демонстрация Flexbox</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 24px;
+    background: #f4f6f8;
+    color: #222;
+  }
+  h2 { margin-top: 32px; }
+
+  /* Общий стиль для демо-блоков */
+  .demo {
+    background: #fff;
+    border: 2px dashed #b0bec5;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .box {
+    background: #4f8ef7;
+    color: #fff;
+    font-weight: 600;
+    padding: 16px;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  /* 1. Центрирование */
+  .center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+  }
+
+  /* 2. Равномерное распределение */
+  .space-between {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* 3. Равные элементы */
+  .equal > .box { flex: 1; }
+  .equal { display: flex; gap: 12px; }
+
+  /* 4. Перенос строк (адаптивная сетка) */
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .wrap > .box {
+    flex: 1 1 200px; /* минимум ~200px, растягивается */
+  }
+
+  /* 5. Направление column */
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 200px;
+  }
+  .column > .box { flex: 1; }
+
+  /* 6. align-self */
+  .align-self {
+    display: flex;
+    align-items: center;
+    height: 120px;
+    gap: 12px;
+  }
+  .align-self .top    { align-self: flex-start; }
+  .align-self .bottom { align-self: flex-end; }
+
+  /* 7. Навигация — практический пример */
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+  }
+  .navbar .logo { font-weight: 700; }
+  .navbar nav { display: flex; gap: 20px; }
+  .navbar a { color: #cbd5e1; text-decoration: none; }
+  .navbar a:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+<h1>Демонстрация Flexbox</h1>
+
+<h2>1. Центрирование по обеим осям</h2>
+<div class="demo center">
+  <div class="box">Я в центре</div>
+</div>
+
+<h2>2. space-between</h2>
+<div class="demo space-between">
+  <div class="box">1</div>
+  <div class="box">2</div>
+  <div class="box">3</div>
+</div>
+
+<h2>3. Равные элементы (flex: 1)</h2>
+<div class="demo equal">
+  <div class="box">A</div>
+  <div class="box">B</div>
+  <div class="box">C</div>
+</div>
+
+<h2>4. Перенос строк — адаптивная сетка</h2>
+<div class="demo wrap">
+  <div class="box">Карточка 1</div>
+  <div class="box">Карточка 2</div>
+  <div class="box">Карточка 3</div>
+  <div class="box">Карточка 4</div>
+  <div class="box">Карточка 5</div>
+  <div class="box">Карточка 6</div>
+</div>
+
+<h2>5. Колонка (flex-direction: column)</h2>
+<div class="demo column">
+  <div class="box">Верх</div>
+  <div class="box">Середина</div>
+  <div class="box">Низ</div>
+</div>
+
+<h2>6. align-self — индивидуальное выравнивание</h2>
+<div class="demo align-self">
+  <div class="box top">Сверху</div>
+  <div class="box">По центру</div>
+  <div class="box bottom">Снизу</div>
+</div>
+
+<h2>7. Практика: навигационная панель</h2>
+<div class="navbar">
+  <div class="logo">MySite</div>
+  <nav>
+    <a href="#">Главная</a>
+    <a href="#">Услуги</a>
+    <a href="#">Контакты</a>
+  </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rows — Bootstrap 6</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+  </head>
+  <body>
+
+    <!-- 6 + 6 -->
+    <div class="g-0 row container mb-3">
+      <div class="col-6 bg-danger text-white p-3">
+        <h2>.col-6</h2>
+        <p>
+          Левая колонка занимает половину ширины контейнера (6 из 12 делений).
+          Текст переносится по строкам и не выходит за границы блока.
+        </p>
+        <p class="mb-0">
+          Класс <code>g-0</code> убирает промежутки между колонками, поэтому
+          блоки соприкасаются вплотную.
+        </p>
+      </div>
+      <div class="col-6 bg-info text-white p-3">
+        <h2>.col-6</h2>
+        <p>
+          Правая колонка — тоже половина ширины. Вместе с левой колонкой ряд
+          даёт полную ширину: 6 + 6 = 12.
+        </p>
+        <p class="mb-0">
+          Bootstrap задаёт базовую типографику: размер шрифта, межстрочный
+          интервал и отступы у абзацев.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 + 8 -->
+    <div class="g-0 row container mb-3">
+      <div class="col-4 bg-danger p-3">
+        <h2>.col-4</h2>
+        <p>
+          Левая колонка занимает треть ширины контейнера (4 из 12 делений
+          сетки). Внутри — обычный текст, который переносится по строкам и не
+          выходит за границы блока.
+        </p>
+        <p class="mb-0">
+          Класс <code>g-0</code> убирает промежутки между колонками, поэтому
+          блоки соприкасаются вплотную.
+        </p>
+      </div>
+      <div class="col-8 bg-info p-3">
+        <h2>.col-8</h2>
+        <p>
+          Правая колонка занимает две трети ширины (8 из 12 делений). Вместе с
+          колонкой <code>.col-4</code> они дают полную ширину ряда: 4 + 8 = 12.
+        </p>
+        <p class="mb-0">
+          Bootstrap задаёт базовую типографику: размер шрифта, межстрочный
+          интервал и отступы у абзацев, так что текст выглядит аккуратно без
+          дополнительных стилей.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 + 4 + 4 -->
+    <div class="g-0 row container mb-3">
+      <div class="col-4 bg-primary text-white p-3">
+        <h2>.col-4</h2>
+        <p>
+          Первая колонка занимает треть ширины контейнера (4 из 12 делений).
+          Текст переносится по строкам и не выходит за границы блока.
+        </p>
+        <p class="mb-0">
+          Класс <code>g-0</code> убирает промежутки между колонками.
+        </p>
+      </div>
+      <div class="col-4 bg-success text-white p-3">
+        <h2>.col-4</h2>
+        <p>
+          Вторая колонка — тоже треть ширины. Три колонки по 4 деления в сумме
+          дают полную ширину ряда: 4 + 4 + 4 = 12.
+        </p>
+        <p class="mb-0">
+          Bootstrap задаёт базовую типографику: размер шрифта, межстрочный
+          интервал и отступы у абзацев.
+        </p>
+      </div>
+      <div class="col-4 bg-warning p-3">
+        <h2>.col-4</h2>
+        <p>
+          Третья колонка завершает ряд. Внутри — обычный текст, который
+          адаптируется к ширине блока.
+        </p>
+        <p class="mb-0">
+          Цвета фона задаются утилитами <code>bg-*</code>, текст — <code>text-white</code>.
+        </p>
+      </div>
+    </div>
+
+    <!-- 2 + 8 + 2 -->
+    <div class="g-0 row container">
+      <div class="col-2 bg-secondary text-white p-3">
+        <h2>.col-2</h2>
+        <p class="mb-0">
+          Узкая боковая колонка — 2 из 12 делений.
+        </p>
+      </div>
+      <div class="col-8 bg-dark text-white p-3">
+        <h2>.col-8</h2>
+        <p>
+          Центральная колонка занимает две трети ширины (8 из 12 делений) и
+          вмещает основной текст. Вместе с боковыми колонками ряд даёт полную
+          ширину: 2 + 8 + 2 = 12.
+        </p>
+        <p class="mb-0">
+          Класс <code>g-0</code> убирает промежутки между колонками, поэтому
+          блоки соприкасаются вплотную.
+        </p>
+      </div>
+      <div class="col-2 bg-secondary text-white p-3">
+        <h2>.col-2</h2>
+        <p class="mb-0">
+          Вторая узкая колонка — 2 из 12 делений.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" ></script>
+  </body>
+</html>
